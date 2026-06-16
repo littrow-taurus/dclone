@@ -1,0 +1,27 @@
+#! /bin/bash
+
+_git_email=""
+_git_name=""
+
+_here=$(dirname "${BASH_SOURCE}")/..
+export _git_root="$(realpath "${_here}")"
+_here=
+echo "_git_root: ${_git_root}"
+export _project_root="${_git_root}/dclone"
+echo "_project_root: ${_project_root}"
+_git_email=""
+if [ -z "${_git_email}" ]
+then
+  echo "ERROR: missing _git_email"
+else
+  export _git_email
+  echo "_git_email: ${_git_email}"
+fi
+_git_name=""
+if [ -z "${_git_name}" ]
+then
+  echo "ERROR: missing _git_name"
+else
+  export _git_name
+  echo "_git_name: ${_git_name}"
+fi
